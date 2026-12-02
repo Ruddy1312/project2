@@ -15,7 +15,7 @@ from imagetools import CtoColour ,arraytoIm
 
 testimage = cv2.imread( "image2.jpg" )
 
-grid = grid(4,4*1.68,1+1j, 777)
+grid = grid(20,20*1.67,4, 1028)
 
 
 shape= np.shape(grid)
@@ -33,21 +33,39 @@ rainbow= ['ff69b4',  'ff0000','ff8e00', 'ffff00', '008e00', '00c0c0', '400098', 
 
 #image = CtoColour( np.exp(grid) )
 
-from newton import newton, slownewton
+from newton import newton, slownewton, findroots
 
-from fun import Wp, dWp
+from fun import Wp, dWp, logGamma, logGammadot
+
 
 p8 = unipol(8)
+#p8 = np.polynomial.Polynomial.fromroots( [ (1+1j),(1-1j),(-1+1j),(-1-1j),(1),(-1),(0+1j),(0-1j) ] )
 
-R, G, B = interpolateColours( p8.roots() , rainbow)
+#these are some of the roots of log(Gamma(z))
+#note that my root finding algorithm found some of them
+#but not their complex conjugates 
+logGammaroots = [
+         1,
+         2,
+         -1.62665992489826-0.46921805381744547j,
+         -1.62665992489826+0.46921805381744547j,
+         4.213486149500051+4.253693352179767j,
+         4.213486149500051-4.253693352179767j,
+         -3.14358088834998,
+         -3.955294284858598]
 
-#Cimage = slownewton(grid, p8, p8.deriv(), 77, 11)
-Cimage = slownewton(grid, Wp(p8), dWp(p8), 7,1.0012)
+
+R, G, B = interpolateColours( logGammaroots , rainbow)
+Cimage = slownewton(grid, logGamma, logGammadot, 17, 2.3112)
+
+
+#Cimage = slownewton(grid, p8, p8.deriv(), 18, 2.033)
+#Cimage = slownewton(grid, Wp(p8), dWp(p8), 8,1.712)
 
 
 
 
-#Cimage= slownewton(grid, poly, poly.deriv(), 11, 1.88)
+#Cimage= slownewton(grid, poly, poly.deriv(), 11, 1)
 
 image = arraytoIm(Cimage, R, G, B)
 #image = arraytoIm(grid, R, G, B)

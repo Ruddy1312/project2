@@ -13,8 +13,16 @@ import scipy as sp
 recGamma= lambda z: 1/sp.special.gamma(z)
 recGammadot = lambda z: sp.special.digamma(z)/sp.special.gamma(z)
 
+
+logGamma   = lambda z : np.log( sp.special.gamma(z) )
+logGammadot= lambda z : sp.special.digamma(z)
+
+
+
 W = lambda z: sp.special.lambertw(z)
 dW = lambda z: W(z)/ ( z*W(z) + z )
+
+
 
 def Wp(polynomial):
     return lambda z: W( polynomial(z) )
