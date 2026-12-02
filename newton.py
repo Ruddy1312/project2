@@ -21,7 +21,8 @@ def newton( xzero, f, fd, n ):
 
 def slownewton(xzero, f, fd, n, c ):
     # the main problem i encounter is that newton method tends to converge too quickly
-    # this limits how many repeating paterns you can have as 
+    # this limits how many repeating paterns you can have as after too many iterations
+    # you will just get the usual newton fractal
     
     x = np.copy( xzero )
     

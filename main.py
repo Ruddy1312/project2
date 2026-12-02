@@ -15,13 +15,17 @@ from imagetools import CtoColour ,arraytoIm
 
 testimage = cv2.imread( "image2.jpg" )
 
-grid = grid(2.3,2.3,0, 500)
+grid = grid(4,4*1.68,1+1j, 777)
+
+
 shape= np.shape(grid)
 poly = unipol(3)
 print( poly.roots() )
 
-R, G, B= interpolateColours(poly.roots() , [ '5bcefa' , 'f5a9b8', 'ffffff'])
+#R, G, B= interpolateColours(poly.roots() , [ '5bcefa' , 'f5a9b8', 'ffffff'])
 
+trans = [ '5bcefa' , 'f5a9b8', 'ffffff']
+rainbow= ['ff69b4',  'ff0000','ff8e00', 'ffff00', '008e00', '00c0c0', '400098', '8e008e']
 
 
 #image = CtoColour( R(grid) )
@@ -31,7 +35,19 @@ R, G, B= interpolateColours(poly.roots() , [ '5bcefa' , 'f5a9b8', 'ffffff'])
 
 from newton import newton, slownewton
 
-Cimage= slownewton(grid, poly, poly.deriv(), 9, 1.88)
+from fun import Wp, dWp
+
+p8 = unipol(8)
+
+R, G, B = interpolateColours( p8.roots() , rainbow)
+
+#Cimage = slownewton(grid, p8, p8.deriv(), 77, 11)
+Cimage = slownewton(grid, Wp(p8), dWp(p8), 7,1.0012)
+
+
+
+
+#Cimage= slownewton(grid, poly, poly.deriv(), 11, 1.88)
 
 image = arraytoIm(Cimage, R, G, B)
 #image = arraytoIm(grid, R, G, B)

@@ -27,13 +27,14 @@ def CtoColour( array ):
     
     #nom is the name for a part of the function that swollows the colour from imaginary numbers
     noise = np.empty(shape)
-    nom = compose( [np.log,
+    nom = compose( [np.sqrt, 
+                    np.log,
                     lambda x: x+1,
                     np.abs] )(imag)
     
-    nom= np.where( np.abs(imag)>0.05, nom + noise, nom )
+    nom= np.where( np.abs(imag)>0.002, nom + noise, nom )
     
-    output = np.array(255*((np.arctan( np.where( real>0, real, real/(nom**2*imag)  ) )) / (nom+ (np.pi/2))) ,
+    output = np.array(256*((np.arctan( np.where( real>0, real, real/(nom*imag)  ) )) / (nom+ (np.pi/2))) ,
                       dtype=np.uint8)
     
     return output
@@ -48,10 +49,17 @@ def hextoRGB( hexx ):
     return int(Rs, 16), int(Gs,16), int(Bs,16)
 
 def arraytoIm( array, R, G, B ):
-    red   = CtoColour( R(array))
-    green = CtoColour( G(array))
-    blue  = CtoColour( B(array))
-    return np.transpose([red, green, blue] , [1,2,0])
+    
+    
+    rgb = CtoColour( np.array([R(array), G(array), B(array)]) )
+    
+    # calling CtoColour sequentually(as bellow) results in the noise patern to be 
+    # same each time. instead i 
+    
+    # red   = CtoColour( R(array))
+    # green = CtoColour( G(array))
+    # blue  = CtoColour( B(array))
+    return np.transpose(rgb , [1,2,0])
     
     
     
